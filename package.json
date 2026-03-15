@@ -1,0 +1,168 @@
+{
+  "name": "code-memorizer",
+  "displayName": "Code Memorizer",
+  "description": "Anki for Codebases - Memorize code through typing with spaced repetition",
+  "version": "0.1.0",
+  "publisher": "code-memorizer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/vscode-memorizer.git"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Education",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "learning",
+    "memorization",
+    "spaced-repetition",
+    "code",
+    "typing"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeMemorizer.ingest",
+        "title": "Ingest Repository",
+        "category": "Code Memorizer",
+        "icon": "$(repo-clone)"
+      },
+      {
+        "command": "codeMemorizer.train",
+        "title": "Start Training",
+        "category": "Code Memorizer",
+        "icon": "$(play)"
+      },
+      {
+        "command": "codeMemorizer.stats",
+        "title": "View Statistics",
+        "category": "Code Memorizer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "codeMemorizer.listRepos",
+        "title": "List Repositories",
+        "category": "Code Memorizer",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "codeMemorizer.openPanel",
+        "title": "Open Code Memorizer Panel",
+        "category": "Code Memorizer"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeMemorizer",
+          "title": "Code Memorizer",
+          "icon": "$(bookmark)"
+        }
+      ]
+    },
+    "views": {
+      "codeMemorizer": [
+        {
+          "id": "codeMemorizer.repos",
+          "name": "Repositories",
+          "icon": "$(repo)",
+          "contextualTitle": "Repositories"
+        },
+        {
+          "id": "codeMemorizer.stats",
+          "name": "Statistics",
+          "icon": "$(graph)",
+          "contextualTitle": "Statistics"
+        },
+        {
+          "id": "codeMemorizer.due",
+          "name": "Due for Review",
+          "icon": "$(clock)",
+          "contextualTitle": "Due for Review"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeMemorizer.ingest",
+          "when": "view == codeMemorizer.repos",
+          "group": "navigation"
+        },
+        {
+          "command": "codeMemorizer.train",
+          "when": "view == codeMemorizer.due",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codeMemorizer.ingest"
+        },
+        {
+          "command": "codeMemorizer.train"
+        },
+        {
+          "command": "codeMemorizer.stats"
+        },
+        {
+          "command": "codeMemorizer.listRepos"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Memorizer",
+      "properties": {
+        "codeMemorizer.dailyGoal": {
+          "type": "number",
+          "default": 20,
+          "description": "Daily training goal (number of chunks)"
+        },
+        "codeMemorizer.targetAccuracy": {
+          "type": "number",
+          "default": 90,
+          "description": "Target accuracy percentage"
+        },
+        "codeMemorizer.showLineNumbers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show line numbers in code display"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.0.0",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "16.x",
+    "@types/sql.js": "^1.4.9",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/test-electron": "^2.3.0",
+    "eslint": "^8.28.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "@types/sql.js": "^1.4.9",
+    "sql.js": "^1.14.1"
+  }
+}
